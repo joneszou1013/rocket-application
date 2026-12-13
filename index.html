@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>火箭隊報名回答</title>
+<meta name="claude:search" content="一頁式報名網站，回答三個問題：自我介紹、為什麼想參加火箭隊與培訓期待、想做的產品 Rollinstay 與目前瓶頸。頁首是藍綠色的標題區，下方用時間線、大數字與卡片說明零抽成旅宿平台的構想、商業模式與 AI agent 的機會。頁首與第三題附有產品示範網站的連結按鈕。類似個人作品集、創業提案或申請資料頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1d21);
+--ink:light-dark(#10282d,#e8f2f1);
+--mute:light-dark(#4d6468,#9db6b8);
+--sea:light-dark(#0f6e78,#0f5560);
+--sea2:light-dark(#e9f4f3,#112e35);
+--card:light-dark(#ffffff,#16353d);
+--acc:light-dark(#d8401f,#ff7353);
+--line:light-dark(#d5e3e2,#24464d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.8 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+p{margin:0 0 1em}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:60px;flex-wrap:wrap}
+nav b{font-weight:900;font-size:18px;margin-right:auto}
+.scroll{display:flex;gap:4px;overflow-x:auto}
+.scroll a{flex:none;color:var(--ink);text-decoration:none;font-size:15px;padding:10px 12px;border-radius:8px}
+.scroll a:hover,.scroll a:focus-visible{background:var(--sea2);outline:2px solid transparent}
+header{background:var(--sea);color:#fff}
+header .wrap{display:block;padding:clamp(36px,5vw,72px) max(5vw,16px)}
+header h1{font-size:clamp(34px,5.2vw,52px);line-height:1.1;font-weight:900;margin:0 0 18px}
+header p{color:#d7efee;max-width:36em;font-size:18px}
+header svg{width:100%;height:auto;display:block;border-radius:18px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.tags span{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 14px;font-size:15px}
+@media(max-width:780px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+section{border-bottom:1px solid var(--line)}
+section.alt{background:var(--sea2)}
+.head{display:flex;gap:18px;align-items:baseline;margin-bottom:28px}
+.num{font-weight:900;font-size:clamp(44px,6vw,72px);line-height:1;color:var(--acc);flex:none}
+h2{font-size:clamp(24px,3.2vw,34px);line-height:1.3;margin:0;font-weight:900}
+h3{font-size:20px;line-height:1.4;margin:0 0 10px;font-weight:900}
+.lead{font-size:clamp(19px,2.2vw,22px);line-height:1.7;font-weight:500;max-width:36em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:780px){.two,.three{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card p:last-child{margin:0}
+.card .k{color:var(--acc);font-weight:900;font-size:15px;margin-bottom:4px}
+.big{font-weight:900;font-size:clamp(48px,7vw,76px);line-height:1;color:var(--sea)}
+:root[data-theme=dark] .big{color:#7fd3d6}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .big{color:#7fd3d6}}
+.fact{display:grid;gap:6px}
+.fact small{color:var(--mute);font-size:15px}
+.cv{display:grid;gap:0;border-left:3px solid var(--sea);padding-left:20px}
+.cv div{padding:6px 0}
+.cv b{display:block}
+.cv span{color:var(--mute);font-size:15px}
+.path{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin:8px 0 28px;counter-reset:p}
+.path div{position:relative;padding:18px 16px 0 0;border-top:4px solid var(--line)}
+.path div::before{content:"";position:absolute;top:-10px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--line)}
+.path div.on{border-top-color:var(--acc)}.path div.on::before{border-color:var(--acc);background:var(--acc)}
+.path b{display:block;font-size:17px}
+.path span{color:var(--mute);font-size:15px;line-height:1.6;display:block}
+@media(max-width:780px){.path{grid-template-columns:minmax(0,1fr)}.path div{border-top:0;border-left:4px solid var(--line);padding:0 0 18px 22px}.path div::before{top:2px;left:-10px}.path div.on{border-left-color:var(--acc)}}
+.steps{display:grid;gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start}
+.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--sea);color:#fff;font-weight:900;display:grid;place-items:center}
+.steps b{display:block}
+.vs{display:grid;gap:10px;margin:8px 0 4px}
+.vs div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.vs i{display:block;height:14px;border-radius:7px;background:var(--acc)}
+.vs .z i{background:var(--sea);width:3px}
+.quote{border-left:4px solid var(--acc);padding:4px 0 4px 18px;font-size:18px;font-weight:500}
+.sub{margin-top:clamp(36px,5vw,56px)}
+.sub>h3{font-size:22px;margin-bottom:16px}
+.note{color:var(--mute);font-size:14px;margin-top:6px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.demo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:var(--sea);color:#fff;border-radius:18px;padding:22px 26px;margin-top:8px}
+.demo b{font-size:20px;display:block}.demo span{color:#d7efee;font-size:15px}
+.demo .btn:focus-visible{outline-color:#fff}
+footer{text-align:center;color:var(--mute);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <b>火箭隊報名</b>
+  <div class="scroll">
+    <a href="#intro">自我介紹</a>
+    <a href="#why">為什麼參加</a>
+    <a href="#product">我的產品</a>
+  </div>
+</div></nav>
+
+<header><div class="wrap">
+  <div>
+    <h1>做一個不靠抽成<br>也能存活的 OTA</h1>
+    <p>我正在用 AI coding 打造 Rollinstay：讓旅客直接跟旅館訂房，省下中間 15～20% 的抽成。以下是我對三個問題的回答。</p>
+    <p style="margin-top:20px"><a class="btn" href="https://claude.ai/artifact/BsQBbKGzM9BLC4SSmH6J3j" target="_blank" rel="noopener">看 Rollinstay 示範網站 →</a></p>
+    <div class="tags"><span>台科資工所</span><span>前 Yahoo</span><span>直播電商創業</span><span>全端 + AI</span></div>
+  </div>
+</div></header>
+
+<main>
+  <!-- Q1 -->
+  <section id="intro" class="band"><div class="wrap">
+    <div class="head"><div class="num">1</div><h2>自我介紹</h2></div>
+    <div class="two">
+      <div>
+        <div class="cv">
+          <div><b>台灣科技大學 資訊工程研究所</b><span>學歷</span></div>
+          <div><b>Yahoo</b><span>外商工作經驗</span></div>
+          <div><b>直播電商創業</b><span>串接 Facebook 與自有 App，讓消費者在 FB 邊看直播邊下單</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="fact" style="margin-bottom:18px"><div class="big">1/10</div><small>AI 讓創造軟體的成本，變成原本的十分之一</small></div>
+        <p>AI coding 也省去大量跟工程師、設計師對齊需求的時間，讓「一人公司做出出色的產品」變得有可能。</p>
+        <p class="quote">只要我能駕馭 AI coding，就能成為新時代的 builder，因此想學習成為全端 + AI 工程師。</p>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Q2 -->
+  <section id="why" class="band alt"><div class="wrap">
+    <div class="head"><div class="num">2</div><h2>為什麼想來參加火箭隊？對這段培訓有什麼期待？</h2></div>
+    <p class="lead">研究所時期讀了賈伯斯的傳記之後，我就想成為一個產品 PM，做出真正好用的產品。這幾年我一直在找值得投入的題目，最近終於有了想動手做的點子：Rollinstay。</p>
+
+    <div class="sub">
+      <h3>點子是怎麼來的</h3>
+      <p>這個點子是我跟 AI 反覆討論出來的，中間轉了好幾次方向：</p>
+      <div class="path">
+        <div><b>穩定幣電商</b><span>用 USDC 交易，每筆只收固定金額或 0.2%</span></div>
+        <div><b>撞到 MTL 門檻</b><span>需要 Money Transmitter License，要數百萬美金，沒募資做不起來</span></div>
+        <div><b>鎖定高客單價</b><span>客單價越高，零抽成帶給消費者的價差越明顯</span></div>
+        <div class="on"><b>選定住宿</b><span>價格夠高，又不需要物流就能完成交易</span></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>市場夠大，撐得起一個新產業</h3>
+      <p>台灣軟體市場常被說人口太少、市場太小，但國旅不是。</p>
+      <div class="two">
+        <div class="card fact"><div class="big">84%</div><small>國旅產值約等於台灣整體網購市場的 84%</small></div>
+        <div class="card fact"><div class="big">+17～36%</div><small>跟純電商相比，國旅產值還高出 17%～36%</small></div>
+      </div>
+      <p style="margin-top:16px">這個市場大到可以撐起一個千億市值的產業。</p>
+    </div>
+
+    <div class="sub">
+      <h3>切入方式</h3>
+      <ol class="steps">
+        <li><div><b>先有房源</b>已經跟台灣唯一一家 B2B Bed Bank 確認過，可以用他們的 net rate 房源上架，讓平台一開始就有房間可以賣。</div></li>
+        <li><div><b>免費 PMS 綁定旅館</b>免費提供旅館管理系統（PMS），讓民宿和旅館把日常營運放在我們這裡，提高黏著度。</div></li>
+        <li><div><b>零手續費擴大直採庫存</b>現在 OTA 普遍抽成 15～20%，我們用零抽成吸引業者直接上架，聚合大量房源，自己成為 OTA，再靠 PMS 和平台服務變現。</div></li>
+      </ol>
+      <p class="quote" style="margin-top:24px">我相信在 AI 時代，PMS 可以做到既免費又好用。這正是能翻轉這個產業的地方。</p>
+    </div>
+
+    <div class="sub">
+      <h3>對這段培訓的期待</h3>
+      <div>
+        <div class="card"><div class="k">驗證假設</div><p>這個想法還在早期，有很多假設需要驗證：商業模式怎麼變現、旅館端願不願意採用、冷啟動要怎麼跨過去。我希望把 Rollinstay 帶進火箭隊，和導師、夥伴一起激發更多討論，拿到真實的挑戰與回饋。</p></div>
+      </div>
+    </div>
+  </div></section>
+
+  <!-- Q3 -->
+  <section id="product" class="band"><div class="wrap">
+    <div class="head"><div class="num">3</div><h2>你想做什麼產品？是否已經在嘗試進行，目前有遇到什麼瓶頸？</h2></div>
+    <p class="lead">目前我正在用 vibe coding 的方式做 Rollinstay。</p>
+    <div class="demo">
+      <div><b>Rollinstay 示範網站</b><span>用 vibe coding 做出的目前版本</span></div>
+      <a class="btn" href="https://claude.ai/artifact/BsQBbKGzM9BLC4SSmH6J3j" target="_blank" rel="noopener">打開示範網站 →</a>
+    </div>
+
+    <div class="sub two">
+      <div>
+        <h3>起因</h3>
+        <p>我去美國出差時住 Airbnb，聽到房東說手續費是 15%，還不包含金流抽成，我試著跟房東說：「下次我直接跟你訂房，可以打九折嗎？」他竟然同意了。這才讓我知道，原來 OTA 的抽成高到房東寧願打折，也想讓旅客直接跟他訂房。</p>
+      </div>
+      <div class="card">
+        <div class="k">一晚房價裡，平台拿走多少</div>
+        <div class="vs">
+          <div><span>一般 OTA</span><i style="width:100%"></i><b>15～20%</b></div>
+          <div class="z"><span>Rollinstay</span><i></i><b>0%</b></div>
+        </div>
+        <p class="note">OTA 抽成為一般範圍，另有金流費用</p>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>我想打造的產品</h3>
+      <p>用 AI coding 做一個雙邊市場平台，讓旅客直接跟房東訂房、省去中間的抽成，對房東跟旅客都是雙贏。也就是一個不靠抽成也能存活的 OTA：</p>
+      <div class="three">
+        <div class="card"><div class="k">免費的 PMS</div><p>讓民宿跟小旅館的物業管理人免費使用。AI 讓軟體功能不再是門檻，可以打造任何需要的軟體。</p></div>
+        <div class="card"><div class="k">用軟體綁定庫存</div><p>讓旅館像外送平台一樣，有一台機器就能管理房源，再利用軟體創造依賴。</p></div>
+        <div class="card"><div class="k">自有官網 direct booking</div><p>旅館有自己的訂房官網，消費者在 Google Maps 上就能看到不用抽成的官網，旅館可以用較便宜的價格回饋給消費者。</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>為什麼現在做得到</h3>
+      <p>AI 讓寫軟體的成本只剩以前的 10%，速度也變快，很多壁壘會瓦解。我打算利用這段時間，成為會用 AI 寫程式的軟體工程師。不收手續費的交易平台，已經有三個成功案例：</p>
+      <div class="three">
+        <div class="card"><div class="k">淘寶</div><p>不收交易費，打造自己的廣告系統，透過廣告獲利。AI 時代的效率提升，讓 low take rate 的公司也能存活並做大。</p></div>
+        <div class="card"><div class="k">蝦皮</div><p>一開始不收手續費，把 Yahoo 跟露天的市場搶走，最後拿下整個市場。</p></div>
+        <div class="card"><div class="k">Robinhood</div><p>創造了不收手續費也能存活的股票交易平台，讓一堆公司跟進。</p></div>
+      </div>
+    </div>
+
+    <div class="sub">
+      <h3>商業模式</h3>
+      <ol class="steps">
+        <li><div><b>不抽手續費、讓利給旅館</b>旅館就能給出較低的 net rate。</div></li>
+        <li><div><b>做到最低價</b>只要是最低價，就能減少消費者比價的麻煩，也不需要高昂的廣告費，創造消費者跟平台雙贏。平台只需要在 Google Maps 的旅館列表提供最低價。</div></li>
+        <li><div><b>免費訂房網站帶來流量</b>我們提供免費的訂房網站，讓旅宿業者不用被 OTA 高昂抽成；每間旅館的清單匯總到我們平台，平台就有流量。</div></li>
+        <li><div><b>付費加購流量</b>商家如果需要額外的流量，再付費購買。</div></li>
+      </ol>
+    </div>
+
+    <div class="sub two">
+      <div>
+        <h3>AI agent 帶來的機會</h3>
+        <p>目前 OTA 最大的痛點是買流量跟高昂的手續費。我們可以讓 OTA 平台變成一種基礎設施：一個可以被 AI agent 調用的 MCP server，讓 AI 透過呼叫 API 來我們平台訂房。</p>
+        <p>因為我們不收手續費，旅館賺得更多、價格又比其他平台便宜，而 AI agent 會幫使用者比價。就像 Furnished Finder 不收手續費：以前 Airbnb 可以靠廣告拿到大部分的流量，但現在有 AI 幫你比價，抽得比較多的平台，價格就會失去優勢。</p>
+      </div>
+      <div class="card" style="align-self:center">
+        <ol class="steps">
+          <li><div><b>使用者</b>請 AI agent 找住宿</div></li>
+          <li><div><b>AI agent 比價</b>透過 MCP server 呼叫各平台 API</div></li>
+          <li><div><b>零抽成最便宜</b>訂單流向 Rollinstay</div></li>
+        </ol>
+      </div>
+    </div>
+    <p class="quote" style="margin-top:28px">AI 會為我們帶來流量，從一個簡單的入口，就能創造巨大的商業價值。</p>
+  </div></section>
+</main>
+
+<footer class="band">火箭隊報名資料 · Rollinstay</footer>
+
+</body>
+</html>
